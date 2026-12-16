@@ -230,7 +230,7 @@ const stages = [
 ];
 
 lesson.innerHTML = stages.map(([id,time,who,title,body])=>`<section id="${id}"><div class="meta"><span class="pill dark">${time} min</span><span class="pill">${who}</span></div><h2>${title}</h2>${body}</section>`).join('');
-nav.innerHTML = stages.map(s=>`<a href="#${s[0]}" onclick="menu.close()">${s[3]}</a>`).join('');
+nav.innerHTML = stages.map(s=>`<a href="#${s[0]}" onclick="event.preventDefault();menu.close();document.getElementById('${s[0]}').scrollIntoView()">${s[3]}</a>`).join('');
 
 /* ---------- behaviour ---------- */
 const norm = s => s.toLowerCase().replace(/[’'.,€$]/g,'').replace(/\s+/g,' ').trim();

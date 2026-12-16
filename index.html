@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I’m looking for a flat · MLC B2</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<style>
+:root{--ink:#0d141b;--cream:#f2ebe4;--taupe:#a59a8f;--grey:#5f5c59;--card:#fffaf5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--taupe);color:var(--ink);font:17px/1.55 Switzer,"Segoe UI",system-ui,sans-serif}
+[lang=el]{font-family:"Segoe UI",system-ui,sans-serif}
+img{display:block;width:100%;object-fit:cover;border-radius:18px}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(32px,5vw,56px)}
+h3{font-size:20px;font-weight:600;margin-bottom:10px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--cream);border-radius:99px;padding:8px 18px}
+button.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid #b3541e;outline-offset:2px}
+select,input[type=text],textarea{background:#fff;border:1px solid #c9bfb5;border-radius:10px;padding:7px 10px;max-width:100%}
+input[type=text],textarea{width:100%}
+textarea{min-height:84px;resize:vertical}
+.ok{border-color:#1f7a45!important;background:#e3f3e8!important}
+.no{border-color:#b3261e!important;background:#fbe7e5!important}
+section{background:var(--cream);margin:20px auto;max-width:1180px;border-radius:26px;padding:clamp(20px,4vw,52px);scroll-margin-top:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{border:1px solid #c9bfb5;border-radius:99px;padding:3px 13px;font-size:14px}
+.pill.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.lead{max-width:68ch;margin:12px 0 4px}
+.box{background:var(--card);border-radius:18px;padding:22px;margin-top:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:20px}
+.grid>.box{margin:0}
+.grid img{height:230px}
+.wide{height:380px;margin-top:20px}
+figcaption{font-size:14px;margin-top:6px}
+figure{margin:0}
+.speak{background:var(--ink);color:var(--cream)}
+.speak button{background:var(--cream);color:var(--ink)}
+.speak li{margin:4px 0 4px 18px}
+h4{margin-top:16px;font-size:15px}.speak .vocab{margin-top:8px;color:var(--ink)}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.vocab span{background:#fff;border-radius:12px;padding:5px 12px;font-size:15px}
+.vocab i{color:var(--grey);font-style:normal}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #e6ddd4}
+.row>label{flex:1 1 260px}
+.row>input[type=text]{flex:1 1 220px;width:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.ans{display:none;color:#1f5f3a;font-size:15px;width:100%}
+.shown .ans{display:block}
+audio{width:100%;margin-top:6px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+.timer{font-variant-numeric:tabular-nums}
+.hero{position:relative;padding:0;overflow:hidden;min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero>img{position:absolute;inset:0 0 0 50%;width:50%;height:100%;border-radius:0}
+.hero h1{position:relative;text-align:center;font-size:clamp(44px,8.4vw,112px);padding-bottom:.12em;
+ background:linear-gradient(90deg,var(--ink) 50%,#fff 50%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1px #0005)}
+.hero p{position:relative;background:var(--cream);border-radius:16px;margin:20px auto 40px;padding:12px 22px;max-width:620px;text-align:center}
+#menuBtn{position:fixed;right:18px;top:18px;z-index:9}
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--ink);color:var(--cream);padding:30px;text-align:center}
+dialog a{display:block;color:inherit;text-decoration:none;font-size:clamp(20px,3.6vh,34px);font-weight:500;border-radius:12px;width:max-content;max-width:100%;margin:0 auto;padding:0 14px}
+dialog a:hover,dialog a:focus{background:var(--cream);color:var(--ink)}
+@media(max-width:700px){.hero>img{inset:0 0 50% 0;width:100%;height:50%}.hero h1{background:none;color:var(--ink)}.wide{height:240px}}
+</style>
+</head>
+<body>
+<button id="menuBtn" onclick="menu.showModal()">☰ Stages</button>
+<dialog id="menu" aria-label="Lesson stages">
+  <button onclick="menu.close()">✕ Close</button>
+  <nav id="nav"></nav>
+</dialog>
+
+<section class="hero">
+  <img src="img/cover.webp" alt="Two Georgian doors in Dublin">
+  <h1>I’m looking<br>for a flat</h1>
+  <p>MLC · B2 Speaking &amp; Listening · 110 minutes<br>Find a home in Dublin, from the first phone call to the broken cooker.</p>
+</section>
+
+<main id="lesson"></main>
+
+<script>
+const $ = (s, el=document) => [...el.querySelectorAll(s)];
+const V = {spacious:'ευρύχωρος',cramped:'στριμωγμένος',bright:'φωτεινός',shabby:'φθαρμένος',dingy:'μουντός',furnished:'επιπλωμένος',
+ 'semi-detached':'ημιανεξάρτητη','terraced':'σε σειρά',rent:'ενοίκιο',deposit:'εγγύηση',bills:'λογαριασμοί',refundable:'επιστρέψιμος',
+ lease:'μίσθωση',notice:'προειδοποίηση',sublet:'υπεκμισθώνω',evict:'κάνω έξωση',leak:'στάζω / διαρροή',blocked:'βουλωμένος',faulty:'χαλασμένος',repair:'επισκευή / επισκευάζω',insist:'επιμένω',
+ neighbourhood:'γειτονιά',commute:'διαδρομή για τη δουλειά',landlord:'ιδιοκτήτης',tenant:'ενοικιαστής',viewing:'επίσκεψη στο σπίτι',
+ flatmate:'συγκάτοικος',utilities:'κοινής ωφέλειας (ρεύμα, νερό)',damp:'υγρασία',mould:'μούχλα',renovate:'ανακαινίζω',compensation:'αποζημίωση',draughty:'με ρεύματα αέρα',cosy:'ζεστό, φιλόξενο',affordable:'οικονομικά προσιτός'};
+
+const E = {
+ 'Which one would you rent?':['I’d go for … because …=θα διάλεγα…', 'What puts me off is …=αυτό που με αποθαρρύνει είναι…', 'It’s within walking distance of …=είναι κοντά με τα πόδια', 'It’s good value for money=αξίζει τα λεφτά του', 'I can’t afford …=δεν έχω την οικονομική δυνατότητα', 'That depends on …=εξαρτάται από…'],
+ 'Guess my home':['It’s located in …=βρίσκεται σε…', 'It overlooks …=έχει θέα σε…', 'The best thing about it is …=το καλύτερο είναι…', 'It could do with …=θα του χρειαζόταν…', 'Is it the kind of home where …?=είναι σπίτι όπου…;', 'I’d give it a 4 out of 5=θα του έβαζα 4 στα 5'],
+ 'Before you listen':['I expect they’ll ask about …=περιμένω να ρωτήσουν για…', 'They’ll probably want to know …=μάλλον θα θέλουν να μάθουν…', 'I doubt they’ll mention …=αμφιβάλλω αν θα αναφέρουν…'],
+ 'Role play: The first call':['I’m calling about …=τηλεφωνώ σχετικά με…', 'Could you spell that for me?=μου το λέτε γράμμα γράμμα;', 'Sorry, I didn’t catch that=συγγνώμη, δεν το άκουσα', 'Let me just check=να το ελέγξω', 'What’s your budget?=ποιο είναι το budget σας;', 'When would you like to move in?=πότε θέλετε να μετακομίσετε;', 'Can I get back to you?=να σας ξαναπάρω;'],
+ 'Nothing is good enough':['It’s a bit too … for me=είναι λίγο υπερβολικά… για μένα', 'I was hoping for something …=ήλπιζα σε κάτι…', 'It’s nowhere near as … as …=δεν είναι καθόλου τόσο… όσο…', 'It’s far more … than …=είναι πολύ πιο… από…', 'I see what you mean, but …=καταλαβαίνω, αλλά…', 'How about this one instead?=τι λέτε γι’ αυτό;'],
+ 'Is that included?':['Do you happen to know if …?=μήπως ξέρετε αν…;', 'Are there any extra charges?=υπάρχουν πρόσθετες χρεώσεις;', 'What does the price cover?=τι καλύπτει η τιμή;', 'That’s more than I expected=είναι περισσότερα απ’ όσα περίμενα', 'Is the price negotiable?=συζητιέται η τιμή;', 'So, just to confirm …=άρα, για επιβεβαίωση…'],
+ 'Deal breaker':['That’s a deal breaker for me=αυτό το αποκλείω', 'I could live with …=θα μπορούσα να ζήσω με…', 'It seems unfair that …=μου φαίνεται άδικο ότι…', 'I wouldn’t sign unless …=δεν θα υπέγραφα εκτός αν…', 'I’d want that in writing=θα το ήθελα γραπτώς'],
+ 'Yes, but…':['As long as you …=αρκεί να…', 'I’m afraid that’s not possible=φοβάμαι ότι δεν γίνεται', 'I’d rather you didn’t=θα προτιμούσα να μην…', 'Who’s going to pay for it?=ποιος θα το πληρώσει;', 'How about a compromise?=τι λέτε για έναν συμβιβασμό;', 'That sounds fair=ακούγεται δίκαιο'],
+ 'Polite → firm → angry':['I’m sorry to bother you, but …=συγγνώμη για την ενόχληση, αλλά…', 'This is the third time I’ve called=είναι η τρίτη φορά που τηλεφωνώ', 'I can’t put up with this any longer=δεν το αντέχω άλλο', 'When exactly can I expect someone?=πότε ακριβώς να περιμένω κάποιον;', 'I’ll look into it=θα το εξετάσω', 'I understand how frustrating this is=καταλαβαίνω πόσο εκνευριστικό είναι'],
+ 'Find your home':['Let me show you round=να σας ξεναγήσω', 'It’s just come on the market=μόλις βγήκε στην αγορά', 'What’s the catch?=πού είναι η παγίδα;', 'I’ll think it over=θα το σκεφτώ', 'I’ll take it!=το κλείνω!', 'I’ve decided to go with …=αποφάσισα να πάρω…'],
+ 'Around the class':['What I learnt today is …=αυτό που έμαθα σήμερα είναι…', 'Next time I rent, I’ll …=την επόμενη φορά που θα νοικιάσω, θα…', 'The most useful phrase was …=η πιο χρήσιμη φράση ήταν…'],
+};
+
+/* ---------- building blocks ---------- */
+const esc = s => String(s).replace(/"/g,'&quot;');
+const vocab = words => `<div class="vocab">${words.split(' ').map(w=>`<span><b>${w}</b> <i lang="el">${V[w]}</i></span>`).join('')}</div>`;
+const photo = (f,cap,cls='') => `<figure><img class="${cls}" src="img/${f}" alt="${esc(cap)}"><figcaption>${cap}</figcaption></figure>`;
+const phrases = title => `<h4>Useful expressions</h4><div class="vocab">${E[title].map(x=>x.split('=')).map(([en,el])=>`<span><b>${en}</b> <i lang="el">${el}</i></span>`).join('')}</div>`;
+const speak = (title, mins, items) => `<div class="box speak"><h3>🗣 ${title}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>${phrases(title)}
+ <div class="actions"><button class="timer" data-min="${mins}">▶ ${mins}:00</button></div></div>`;
+const audio = (n, script) => `<div class="box"><h3>🎧 Track ${n}</h3><audio controls preload="none" src="audio/t${n}.mp3"></audio>
+ ${n==21?'<p><small>MLC practice recording · <a href="https://drive.google.com/file/d/19EEZ3Azjy7PYQc0Km3d_k0rEkUiyAEjM/view" target="_blank" rel="noopener">original book track 21</a></small></p>':''}
+ <details><summary>Transcript (after listening)</summary><p>${script}</p></details></div>`;
+const buttons = check => `<div class="actions">${check?'<button data-act="check">Check answers</button>':''}<button class="ghost" data-act="show">Show answers</button><button class="ghost" data-act="reset">Reset</button><b class="score" aria-live="polite"></b></div>`;
+const ex = (title, body, check=true) => `<div class="box ex"><h3>${title}</h3>${body}${buttons(check)}</div>`;
+// choose from a list: rows = [question, correct]
+const pick = (title, rows, opts) => ex(title, rows.map(([q,a])=>`<div class="row"><label>${q}</label><select aria-label="${esc(q)}" data-a="${esc(a)}"><option value="">—</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select><span class="ans">✔ ${a}</span></div>`).join(''));
+// type a short answer: rows = [question, 'accepted|also accepted']
+const type = (title, rows) => ex(title, rows.map(([q,a])=>`<div class="row"><label>${q}</label><input type="text" aria-label="${esc(q)}" data-a="${esc(a)}"><span class="ans">✔ ${a.split('|')[0]}</span></div>`).join(''));
+// free writing with model answer
+const open = (title, q, model) => ex(title, `<p>${q}</p><textarea aria-label="${esc(title)}"></textarea><p class="ans">✔ ${model}</p>`, false);
+const ticks = (title, items) => ex(title, items.map(([t,ok])=>`<div class="row"><label><input type="checkbox" data-a="${ok}"> ${t}</label><span class="ans">${ok?'✔ yes':'✘ no'}</span></div>`).join(''));
+const table = rows => `<div class="box">${rows.map(([a,b])=>`<div class="row"><b>${a}</b><label>${b}</label></div>`).join('')}</div>`;
+
+// fictional Athens listings: [area, headline, details, price]
+const ADS = [
+ ['Pangrati','Bright 1-bed near the park','55 m² · 3rd floor, lift · balcony · furnished · bills not included · 2 months’ deposit','€650'],
+ ['Koukaki','Renovated studio under the Acropolis','32 m² · ground floor · furnished · 10 min to the metro · no pets','€580'],
+ ['Kypseli','Spacious 2-bed in a 1970s block','85 m² · 4th floor · unfurnished · high ceilings · needs painting · pets welcome','€620'],
+ ['Exarchia','Cosy flat, lively neighbourhood','48 m² · 1st floor · furnished · internet included · can be noisy at night','€520'],
+ ['Halandri','Family flat with parking','105 m² · 3 bedrooms · garden view · garage · quiet street · 25 min to the centre','€1,100'],
+ ['Neos Kosmos','Modern 2-bed next to the metro','70 m² · 5th floor · new appliances · air conditioning · building charges extra · 1-year lease','€850'],
+];
+const ads = n => `<div class="grid">${n.map(i=>ADS[i]).map(([area,title,info,price])=>`<div class="box"><span class="pill">Athens · ${area}</span><h3>${title}</h3><p>${info}</p><p><b>${price} a month</b></p></div>`).join('')}</div>`;
+
+/* ---------- lesson ---------- */
+const stages = [
+['warm','0–8','Pairs','Warm-up: finding a place to live',
+ `<div class="grid">${photo('cottage.webp','A · Stone cottage with garden · €1,350 a month · 40 min from the centre')}${photo('flats.webp','B · Flat in a modern block · €1,200 a month · 10 min from the centre')}</div>`
+ +speak('Which one would you rent?',5,['Choose A or B. Ask your partner <b>two</b> questions before you explain your choice.','Start: “I’d rather live in … because …” / “Being near … matters most to me.”'])
+ +`<h3 style="margin-top:20px">Round 2 · Athens</h3>`+ads([0,4])
+ +vocab('spacious cramped bright rent bills neighbourhood commute affordable')
+ +open('Your notes','Which home did you choose, and why?','I’d rather live in B because it is closer to the centre and the rent is lower.')],
+
+['ready','8–16','Everyone','Get ready: types of home',
+ `<div class="grid">${photo('detached.webp','1')}${photo('semi.png','2')}${photo('terraced.webp','3')}${photo('cottage.webp','4')}${photo('flats.webp','5')}</div>`
+ +pick('Book p.18 · Which photo is it?',[['Semi-detached house','2'],['Cottage','4'],['Terraced house','3'],['Detached house','1'],['Block of flats','5']],['1','2','3','4','5'])
+ +pick('Match the home to its description',[['a. Semi-detached house','one of two homes sharing a wall'],['b. Cottage','a small country house'],['c. Terraced house','a house in a continuous row'],['d. Detached house','a house standing alone'],['e. Block of flats','homes on several floors']],['a house standing alone','homes on several floors','a house in a continuous row','a small country house','one of two homes sharing a wall'])
+ +`<div class="grid">${photo('bright.webp','Room A')}${photo('cramped.webp','Room B')}${photo('shabby.webp','Room C')}</div>`
+ +pick('Positive or negative?','modern:positive spacious:positive cramped:negative comfortable:positive private:positive shabby:negative quiet:positive bright:positive noisy:negative messy:negative isolated:negative dingy:negative'.split(' ').map(x=>x.split(':')),['positive','negative'])
+ +speak('Guess my home',4,['Describe a home <b>without saying its type</b>. The others guess.','Which adjectives describe <b>your</b> home?','Rate your home from 1 to 5: size, age, location, style, price. Explain one score.'])
+ +vocab('spacious cramped bright shabby dingy semi-detached terraced cosy draughty')],
+
+['call','16–36','Everyone → Pairs','The first phone call',
+ `${photo('phone.webp','Oleg phones a property agent','wide')}`
+ +speak('Before you listen',2,['Predict: what <b>five questions</b> will the agent ask?','Listening goal: first find what each speaker wants. Then note the exact phrase that helped you.'])
+ +audio(19,'<b>Agent:</b> Carter Property Management. Can I help you? <b>Oleg:</b> Oh, hello. Erm. Yes. I’m looking for a place near Trinity College. <b>Agent:</b> I see. Can I take your name, please? <b>Oleg:</b> Yes, it’s Oleg Markov. <b>Agent:</b> How do you spell that? <b>Oleg:</b> O-L-E-G, Markov, M-A-R-K-O-V. Yes. I’m looking for a flat, with two bedrooms. <b>Agent:</b> Near Trinity College, you say? <b>Oleg:</b> Yes. It’s for me and a friend. <b>Agent:</b> OK. Do you have any pets? <b>Oleg:</b> No, we don’t. <b>Agent:</b> And are either of you smokers? <b>Oleg:</b> No. Oh, and we’d like a place with a garage, too. My friend has car. <b>Agent:</b> And how much rent are you looking to pay per month? <b>Oleg:</b> Not more than €1,400. That’s our limit. <b>Agent:</b> OK. I’ll just have a look at what we have. One moment, please.<br><br><b>Did you notice?</b> Oleg says “My friend has car”. A native speaker would say “My friend has <b>a</b> car”.')
+ +audio(20,'<b>Agent:</b> Hello? <b>Oleg:</b> Yes. Did you find anything? <b>Agent:</b> Well, there’s one at 1,200 a month in Ivy Court. That has two bedrooms and a bathroom. <b>Oleg:</b> Hmm. I know Ivy Court. Do you have anything closer to the city centre? <b>Agent:</b> There’s one in Joyce Street, but that has three bedrooms. It’s 1,400. Oh, and one on North Foley Road, too, at 1,250. They all come furnished. <b>Oleg:</b> OK. I would like to take a look at the last one, I think. <b>Agent:</b> Fine, when would you like to see it, then?')
+ +pick('A1 · Tracks 19–20',[['Is Oleg going to live alone or share?','share with a friend'],['Does he want to rent or buy?','rent']],['live alone','share with a friend','rent','buy'])
+ +type('A2 · Complete his enquiry',[['Name','Oleg Markov'],['Type of property','flat|a flat'],['Location','near Trinity College|Trinity College|close to Trinity College'],['Bedrooms','2|two'],['People','2|two'],['Pets','no|none'],['Smokers','no|none|non-smokers'],['Other requirement','garage|a garage'],['Maximum monthly budget','€1,400|1400|€1400|1,400']])
+ +pick('A3 · Which furnished property will he view?',[['Oleg will view…','74 North Foley Road']],['21 Ivy Court','12a Joyce Street','74 North Foley Road'])
+ +pick('Note each rent and bedrooms',[['74 North Foley Road','€1,250 · 2 beds'],['21 Ivy Court','€1,200 · 2 beds'],['12a Joyce Street','€1,400 · 3 beds']],['€1,200 · 2 beds','€1,250 · 2 beds','€1,400 · 3 beds'])
+ +`<h3 style="margin-top:20px">Choose a flat to phone about</h3>`+ads([0,1,2,5])
+ +speak('Role play: The first call',8,['<b>Tenant:</b> start the call: <b>“Hello, I’m calling about the ______ in ______.”</b> (e.g. the studio in Koukaki)','<b>Tenant:</b> you want a flat. Decide your area, budget, bedrooms, pets and one extra.','<b>Agent:</b> ask for the name and spelling, then five questions from the track.','Swap roles. Sit back to back (cameras off) for a real phone call.'])
+ +vocab('furnished rent bills landlord tenant viewing flatmate')],
+
+['picky','36–48','Trios · breakout','The picky client',
+ pick('B1 · Book p.19 · Match requests to replies',[['a. A larger garden?','This one has nearly half an acre.'],['b. Away from the main road?','Hobart Street is quiet.'],['c. Anything cheaper?','This is the least expensive.'],['d. Near a better school?','We have one near Rileys School.'],['e. Closer to the city centre?','This is our most central one.']],['This is our most central one.','Hobart Street is quiet.','We have one near Rileys School.','This one has nearly half an acre.','This is the least expensive.'])
+ +open('B2 · Find the phrases','Which phrases ask about alternatives, and which express preferences?','Alternatives: Do you have …? / Is there …? / Don’t you have …? Preferences: I’d rather have … / I’d prefer …')
+ +type('Focus · Comparatives and superlatives',[['a ___ (big) garden than this one','bigger'],['the ___ (expensive) of the three','most expensive'],['___ (good) than the others','better'],['___ (near) the sea','nearer'],['the ___ (nice) one we’ve seen','nicest'],['___ (convenient) for the shops than this flat','more convenient']])
+ +`<div class="box" lang="el"><h3>Γραμματική</h3><p><b>look for</b> = τι αναζητάς · <b>look at</b> = στρέφεις την προσοχή σε κάτι: <i>I’m looking for a flat. Could I look at the kitchen?</i></p><p>Σύντομα επίθετα παίρνουν <b>-er</b>, πολυσύλλαβα (spacious) παίρνουν <b>more</b>, και η σύγκριση γίνεται με <b>than</b>.</p></div>`
+ +open('B3 · Ask about each problem','Too small · noisy neighbourhood · no garden · no garage · too expensive','Is there anything larger? / I’d prefer a quieter area. / Do you have anything with a garden? / I’d rather have a garage. / Don’t you have anything cheaper?')
+ +`<h3 style="margin-top:20px">The agent’s catalogue · Athens</h3>`+ads([0,1,2,3,4,5])
+ +speak('Nothing is good enough',7,['<b>Client:</b> reject every flat: “Is there anything quieter?” “I’d rather have …”','<b>Agent:</b> always offer another one, with a comparative.','<b>Third person:</b> count the comparatives and superlatives. Rotate every 2 minutes.'])
+ +vocab('spacious cramped bright furnished terraced affordable neighbourhood cosy')],
+
+['money','48–56','Pairs','Hidden costs',
+ audio(21,'Yeah, well, the rent for this one is $795 per month. It’s payable one month in advance, on the first of each month. We also need a deposit equivalent to six weeks’ rent. This is refundable at the end of your tenancy, less any breakages or damage which you are liable for, of course. Bills such as gas, electricity and telephone are not included, so you need to set those up yourself.')
+ +ticks('C1 · Which topics does the agent cover?',[['a. Rent',true],['b. Due date',true],['c. Required deposit',true],['d. Refund of deposit',true],['e. Bills',true]])
+ +type('C2 · Listen again',[['How much is the monthly rent?','$795|795|795 dollars'],['When is it due?','on the first of each month|the first of each month|the first of the month|first of the month'],['How big is the deposit?','six weeks’ rent|6 weeks rent|six weeks rent|six weeks|6 weeks']])
+ +open('Deposit refund and bills','Is the deposit refundable? Are bills included?','Yes, refundable at the end of the tenancy, less any damage. Bills are not included.')
+ +`<div class="box" lang="el"><h3>Δεύτερη ακρόαση</h3><p>Τόνισε την πληροφορία που θέλεις να ελέγξεις. Στο <i>a flat‿in town</i> πέρασε από το τελικό /t/ στο αρχικό φωνήεν χωρίς παύση.</p></div>`
+ +table([['State a priority','Being near the station matters most to me.'],['Compare costs','The rent is lower, but the bills are higher.'],['Check a detail','Could you tell me whether heating is included?']])
+ +`<div class="box" lang="el"><h3>Έμμεσες ερωτήσεις</h3><p>Μετά το <b>Could you tell me…</b> μπαίνει υποκείμενο + ρήμα. Για ναι/όχι βάζουμε <b>if / whether</b>: <i>Could you tell me how much the rent is?</i></p></div>`
+ +`<h3 style="margin-top:20px">Choose a listing to ask about</h3>`+ads([0,3,5])
+ +speak('Is that included?',5,['<b>Tenant:</b> the flat is expensive. Ask indirectly about bills and ask for a cheaper alternative.','<b>Agent:</b> invent the rent, deposit and bills. Something is always extra!','Swap roles.'])
+ +vocab('rent deposit bills refundable utilities')],
+
+['break','56–61','Everyone','Break ☕', `<p class="lead">Five minutes.</p><div class="actions"><button class="timer" data-min="5">▶ 5:00</button></div>`],
+
+['lease','61–71','Everyone','Discuss the lease',
+ `${photo('keys.webp','Before you get the keys, read the agreement','wide')}`
+ +pick('Before listening · Match each question to its topic',[['How long is the lease?','Lease duration'],['Will the rent rise?','Rent increases'],['Is insurance included?','Insurance cover'],['Can I sublet?','Subletting rules'],['How much notice must I give?','Notice period'],['Who handles problems?','Contact for problems']],['Notice period','Insurance cover','Rent increases','Contact for problems','Lease duration','Subletting rules'])
+ +audio(22,'<b>a</b> If you want to move on before the end of the lease, then you need to tell us in writing at least one month beforehand.<br><b>b</b> Buildings insurance is included, but not contents insurance.<br><b>c</b> No. The rent can only increase after the term of your tenancy has expired.<br><b>d</b> If the washing machine breaks down or anything like that, then call us out and we will send someone to repair it at no charge.<br><b>e</b> It’s for a year. That means twelve full calendar months, starting at the beginning of the month you move in.<br><b>f</b> Absolutely not. You cannot rent out any rooms. If you do, you will break the terms of your tenancy agreement and you can be evicted.')
+ +pick('D1 · Which answer (a–f) goes with each question?',[['1. How long is the lease?','e'],['2. Will the rent rise?','c'],['3. Is insurance included?','b'],['4. Can I sublet?','f'],['5. How much notice must I give?','a'],['6. Who handles problems?','d']],['a','b','c','d','e','f'])
+ +pick('D2 · True or false?',[['a. Two months’ notice is required.','False'],['b. Contents insurance is excluded.','True'],['c. The rent can rise after the lease expires.','True'],['d. Tenants pay for repairs.','False'],['e. The lease starts the day you move in.','False'],['f. Breaking the agreement can lead to eviction.','True']],['True','False'])
+ +speak('Deal breaker',4,['Which rule bothers you most? Why?','Would you sign this agreement? What would you change?'])
+ +vocab('lease notice sublet evict deposit landlord tenant')],
+
+['permission','71–80','Pairs','The difficult landlord',
+ pick('E1 · Book p.20 · Asking permission or requesting action?',[['Is it OK if I have broadband installed?','permission'],['Could you send someone to repair the cooker?','action'],['Would you mind if I got cable TV?','permission'],['Would you mind fixing the tap?','action'],['I was wondering if I could paint the kitchen.','permission']],['permission','action'])
+ +open('E2 · Ask permission','a) paint the green lounge white b) install satellite TV c) change phone company d) buy a new sofa e) install broadband','Would you mind if I painted the lounge white? / Is it OK if I get satellite TV? / Could I change phone company? / Is it OK if I buy a new sofa? / Could I have broadband installed?')
+ +open('E3 · Ask for action','a) broken washing machine b) broken bedroom window c) faulty heating d) untidy garden e) broken doorbell','Could you repair the washing machine? / Would you mind replacing my bedroom window? / Could you get the heating fixed? / Would you mind getting someone to tidy the garden? / Could you repair the doorbell?')
+ +table([['Ask permission','Would it be all right if I painted the bedroom?'],['Request action','Could you arrange for someone to look at the boiler?'],['Agree a time','Would Friday afternoon suit you?']])
+ +speak('Yes, but…',6,['<b>Tenant:</b> ask for three permissions and one repair.','<b>Landlord:</b> never just say yes. “Yes, but …” / “Only if …”','Negotiate, agree a time, then swap.'])
+ +vocab('faulty repair lease renovate')],
+
+['repair','80–92','Trios · breakout','Still broken!',
+ `<div class="grid">${photo('cooker.png','Cooker')}${photo('leak.png','Ceiling leak')}${photo('sink.webp','Blocked sink')}</div>`
+ +audio(23,'<b>Mr Lee:</b> Hello? <b>Lucy:</b> Mr Lee. It’s Lucy again. <b>Mr Lee:</b> Oh, yes? <b>Lucy:</b> I’m afraid I’m still waiting for someone to come and fix the cooker. Do you know how long it will take? <b>Mr Lee:</b> I don’t know. I haven’t found anyone yet. <b>Lucy:</b> What? This is an emergency. I can’t cook anything! <b>Mr Lee:</b> I’ll try to find someone. <b>Lucy:</b> It’s been three days now. I’m not very happy about this at all. <b>Mr Lee:</b> OK, OK. I’ll get someone to fix it today.<br><br><b>Mr Lee:</b> Hello? <b>Samir:</b> Mr Lee? <b>Mr Lee:</b> Yes. <b>Samir:</b> I’m Samir … at 23 Cavendish Lane. <b>Mr Lee:</b> Oh, yes. I was going to call you. Has the man been to fix the washing machine yet? <b>Samir:</b> No, it’s still broken. I told you about this a week ago. <b>Mr Lee:</b> I called the repair company and they said they would send someone round. <b>Samir:</b> Well, nobody has been. I’d like to know what you’re going to do about it. <b>Mr Lee:</b> I’ll call them again.')
+ +type('F · Book p.21 · Lucy',[['Problem','broken cooker|cooker|the cooker'],['How long?','three days|3 days'],['Mr Lee will get someone to fix it…','today']])
+ +type('F · Samir',[['Problem','broken washing machine|washing machine|the washing machine'],['Reported when?','a week ago|one week ago'],['Mr Lee will call the company…','again']])
+ +ticks('G1 · Which expressions do Lucy and Samir actually use?',[['I really must insist …',false],['I’m not very happy about this at all.',true],['I’d like to know what you are going to do about it.',true]])
+ +open('G2 · Call the landlord','a) roof leaks, reported four days ago b) smoke alarm broken, two weeks ago c) gardening two months overdue d) sink blocked since last week e) mouse seen last night. Say what happened, when, and what you expect.','The roof still leaks. I reported it four days ago. / The smoke alarm hasn’t worked for two weeks. When will someone come? / The garden hasn’t been done for two months. / The sink has been blocked since last week. / I saw a mouse last night. I must insist that you do something today.')
+ +speak('Polite → firm → angry',7,['<b>Tenant:</b> complain three times about one problem, stronger each time.','<b>Landlord:</b> make excuses.','<b>Judge:</b> was the tone right? Which phrase worked best? Rotate.'])
+ +vocab('leak blocked faulty repair insist damp mould compensation')],
+
+['market','92–105','Breakout → Everyone','The flat market',
+ `<div class="grid">${photo('bright.webp','Agent 1 · Penthouse, 1 bed, furnished · €1,400 · bills extra')}${photo('terraced.webp','Agent 2 · Terraced house, 3 bed, garden · €1,350 · 2 months’ deposit')}${photo('cramped.webp','Agent 3 · Studio, very central · €850 · bills included')}${photo('shabby.webp','Agent 4 · 2 bed, needs repairs · €900 · pets welcome')}</div>`
+ +`<h3 style="margin-top:20px">Round 2 · Athens (budget €900)</h3>`+ads([1,2,3,5])
+ +speak('Find your home',10,['<b>Agents:</b> present your flat, hide one problem, answer questions.','<b>Tenants</b> (budget €1,300): visit at least two agents. Ask about rent, deposit, bills, lease and permission.','Back together: announce which flat you chose and why.'])
+ +vocab('furnished rent deposit bills lease notice')
+ +open('My decision','I chose … because … It is … than …','I chose the studio because it is cheaper than the others and the bills are included.')],
+
+['exit','105–110','Everyone','Three words I’ll use',
+ ex('Can-do check', ['explain my requirements','ask about alternatives','understand costs and agreements','follow up on a problem'].map(t=>`<div class="row"><label><input type="checkbox"> I can ${t}.</label></div>`).join('')+'', false).replace(/<button class="ghost" data-act="show">Show answers<\/button>/,'')
+ +open('My three new words','Say each one in your own sentence.','The flat is spacious. The deposit is refundable. The sink is blocked.')
+ +speak('Around the class',4,['Everyone says three words in three sentences about <b>their</b> life.'])],
+];
+
+lesson.innerHTML = stages.map(([id,time,who,title,body])=>`<section id="${id}"><div class="meta"><span class="pill dark">${time} min</span><span class="pill">${who}</span></div><h2>${title}</h2>${body}</section>`).join('');
+nav.innerHTML = stages.map(s=>`<a href="#${s[0]}" onclick="menu.close()">${s[3]}</a>`).join('');
+
+/* ---------- behaviour ---------- */
+const norm = s => s.toLowerCase().replace(/[’'.,€$]/g,'').replace(/\s+/g,' ').trim();
+const right = el => el.type==='checkbox' ? String(el.checked)===el.dataset.a : el.dataset.a.split('|').some(a=>norm(a)===norm(el.value));
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (b) {
+    const box = b.closest('.ex'), fields = $('[data-a]', box), score = box.querySelector('.score');
+    if (b.dataset.act==='check') {
+      fields.forEach(f => { const t = f.type==='checkbox' ? f.parentElement : f; t.classList.remove('ok','no'); t.classList.add(right(f)?'ok':'no'); });
+      score.textContent = `${fields.filter(right).length} / ${fields.length}`;
+    } else if (b.dataset.act==='show') {
+      b.textContent = box.classList.toggle('shown') ? 'Hide answers' : 'Show answers';
+    } else {
+      $('input,select,textarea',box).forEach(f => { f.type==='checkbox' ? f.checked=false : f.value=''; });
+      $('.ok,.no',box).forEach(x=>x.classList.remove('ok','no'));
+      box.classList.remove('shown'); score.textContent=''; const s=box.querySelector('[data-act=show]'); if(s) s.textContent='Show answers';
+      save();
+    }
+  }
+  const t = e.target.closest('.timer');
+  if (t) {
+    if (t.id_) { clearInterval(t.id_); t.id_=0; t.textContent=`▶ ${t.dataset.min}:00`; return; }
+    const end = Date.now()+t.dataset.min*60000;
+    t.id_ = setInterval(()=>{ const s=Math.max(0,Math.round((end-Date.now())/1000));
+      t.textContent = s ? `■ ${s/60|0}:${String(s%60).padStart(2,'0')}` : '⏰ Time!';
+      if(!s){clearInterval(t.id_);t.id_=0;} },250);
+  }
+});
+
+// only one track plays at a time
+document.addEventListener('play', e => $('audio').forEach(a => a!==e.target && a.pause()), true);
+
+// students keep what they typed after a refresh
+const KEY = 'mlc-flat-0320', fields = $('#lesson input, #lesson select, #lesson textarea');
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(fields.map(f=>f.type==='checkbox'?f.checked:f.value))) }catch{} }
+try{ JSON.parse(localStorage.getItem(KEY)||'[]').forEach((v,i)=>{ const f=fields[i]; if(f) f.type==='checkbox'? f.checked=v : f.value=v; }) }catch{}
+document.addEventListener('input', save);
+
+// self-check: every select offers its correct answer
+$('select[data-a]').forEach(s => console.assert([...s.options].some(o=>o.value===s.dataset.a), 'missing option', s.dataset.a));
+</script>
+</body>
+</html>
